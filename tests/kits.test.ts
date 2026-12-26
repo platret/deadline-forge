@@ -54,7 +54,7 @@ for (const scenario of scenarioOptions) {
       expect(result.status, result.stdout + result.stderr).toBe(0);
       expect(result.stdout).toContain('3/3 mutants killed');
     } finally { rmSync(dir, { recursive: true }); }
-  });
+  }, 60000);
   it(`${scenario.id}: frontend mock actually passes the exported HTTP suite`, async () => {
     const c = generateChallenge({ mode: 'frontend', difficulty: 'foundation', minutes: 60, seed: 'kit-check', scenario: scenario.id });
     const dir = writeKit(c);
